@@ -3,6 +3,10 @@ ifeq ($(call is-board-platform-in-list, pineapple volcano),true)
 TARGET_USES_STM_NFC := true
 endif
 
+ifeq ($(strip $(BOARD_USES_SAMSUNG_NFC)),true)
+    TARGET_USES_STM_NFC := false
+endif
+
 STM_VENDOR_NFC := android.hardware.nfc-service-st
 STM_VENDOR_NFC += nfc_nci.st21nfc.st
 
